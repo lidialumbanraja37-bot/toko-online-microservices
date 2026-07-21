@@ -1,0 +1,50 @@
+# ==========================================================
+# .gitignore untuk monorepo Laravel microservices ini
+# Berlaku untuk semua subfolder (01-auth-service, dst)
+# karena pattern tanpa "/" di depan dicocokkan di semua level.
+# ==========================================================
+
+# Dependencies
+/vendor
+/node_modules
+
+# Environment & secrets - JANGAN pernah commit .env asli
+.env
+.env.backup
+.env.production
+.env.*.local
+
+# Laravel storage & cache
+/storage/*.key
+/storage/pail
+/bootstrap/cache/*.php
+/storage/app/*
+!/storage/app/public
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+
+# Build & test artifacts
+/public/hot
+/public/storage
+/public/build
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+
+# IDE / OS
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+*.swp
+
+# Auth keys yang biasanya digenerate ulang saat setup
+/storage/oauth-*.key
